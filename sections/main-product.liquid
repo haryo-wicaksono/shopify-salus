@@ -109,6 +109,26 @@ Thank you!
   -%}
 {%- endif -%}
 
+{%- comment -%}
+  Questions Box "Send us an Email": the email arrives with the product the customer was looking at,
+  so the sales team knows which page they came from. The script at the end of the section adds the
+  option they picked when they click; without it, this href has the product, first SKU and link.
+{%- endcomment -%}
+{%- liquid
+  assign ask_nl = '%0D%0A'
+  assign ask_sku = product.selected_or_first_available_variant.sku
+  assign ask_subject_enc = 'Question about ' | append: product.title | url_encode | replace: '+', '%20'
+  assign ask_product_enc = 'Product: ' | append: product.title | url_encode | replace: '+', '%20'
+  assign ask_link_enc = 'Product page: ' | append: shop.url | append: product.url | url_encode | replace: '+', '%20'
+  assign ask_body_enc = 'Hi%20Salus%20Saunas%20team%2C' | append: ask_nl | append: ask_nl | append: 'I%20have%20a%20question%20about%20this%20product%3A' | append: ask_nl | append: ask_nl | append: ask_product_enc | append: ask_nl
+  if ask_sku != blank
+    assign ask_sku_enc = 'SKU: ' | append: ask_sku | url_encode | replace: '+', '%20'
+    assign ask_body_enc = ask_body_enc | append: ask_sku_enc | append: ask_nl
+  endif
+  assign ask_body_enc = ask_body_enc | append: ask_link_enc | append: ask_nl | append: ask_nl | append: 'My%20question%3A' | append: ask_nl | append: ask_nl
+  assign ask_query = '?subject=' | append: ask_subject_enc | append: '&body=' | append: ask_body_enc
+-%}
+
 {%- style -%}
   {%- if section.settings.media_layout == 'stacked' -%}
     @media (max-width:  {{ breakpoint_md | minus: 0.02 }}px) {
@@ -1760,8 +1780,9 @@ Thank you!
 
                   {%- if block.settings.email_address != blank -%}
                     <a
-                      href="mailto:{{ block.settings.email_address }}"
-                      class="btn w-full send-us-email"
+                      href="{{ 'mailto:' | append: block.settings.email_address | append: ask_query | escape }}"
+                      class="btn w-full send-us-email js-ask-product"
+                      data-email="{{ block.settings.email_address | escape }}"
                     >
                       Send us an Email
                     </a>
@@ -2237,6 +2258,53 @@ Thank you!
     });
   </script>
 {%- endif -%}
+
+<script>
+  // Questions Box "Send us an Email": on click, the email also gets the option the customer picked
+  // (name and SKU). If this fails, the button keeps the Liquid href (product, first SKU and link).
+  document.addEventListener('DOMContentLoaded', function () {
+    var buttons = document.querySelectorAll('.js-ask-product');
+    if (!buttons.length) return;
+
+    var model = {{ product.title | json }};
+    var productUrl = {{ shop.url | append: product.url | json }};
+    var variants = {{ product.variants | json }};
+
+    function currentVariant() {
+      var input = document.querySelector('.js-product-form-main input[name="id"]');
+      var params = new URLSearchParams(window.location.search);
+      var id = String((input && input.value) || params.get('variant') || '');
+      for (var i = 0; i < variants.length; i++) {
+        if (String(variants[i].id) === id) return variants[i];
+      }
+      return variants[0] || null;
+    }
+
+    function buildMailto(email) {
+      var v = currentVariant();
+      var lines = ['Hi Salus Saunas team,', '', 'I have a question about this product:', '', 'Product: ' + model];
+      if (v && v.title && v.title !== 'Default Title') lines.push('Option: ' + v.title);
+      if (v && v.sku) lines.push('SKU: ' + v.sku);
+      lines.push('Product page: ' + productUrl + (v && variants.length > 1 ? '?variant=' + v.id : ''));
+      lines = lines.concat(['', 'My question:', '', '']);
+      return 'mailto:' + email +
+        '?subject=' + encodeURIComponent('Question about ' + model) +
+        '&body=' + encodeURIComponent(lines.join('\r\n'));
+    }
+
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function (e) {
+        try {
+          var href = buildMailto(btn.getAttribute('data-email'));
+          e.preventDefault();
+          window.location.href = href;
+        } catch (err) {
+          // Keep the Liquid href
+        }
+      });
+    });
+  });
+</script>
 
 <style>
   /* Links a un acordeon (#accordion-important-notes, etc.): deja espacio para el header fijo */
