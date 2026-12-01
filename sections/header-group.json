@@ -2638,6 +2638,7 @@
     },
     "bf_countdown_bar": {
       "type": "bf-countdown-bar",
+      "disabled": true,
       "settings": {
         "enabled": true,
         "label": "Black Friday Unlocked ends in"
