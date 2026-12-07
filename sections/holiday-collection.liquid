@@ -213,7 +213,7 @@
                 {{ product.featured_image | image_url: width: 700 | image_tag: loading: 'lazy', class: 'photo', alt: nm }}
               {%- endif -%}
               {%- if product.compare_at_price > product.price -%}
-                <span class="save">Save {{ product.compare_at_price | minus: product.price | money_without_trailing_zeros }}</span>
+                <span class="save">{{ product.compare_at_price | minus: product.price | money_without_trailing_zeros }} OFF</span>
               {%- endif -%}
               {%- if product.available == false -%}
                 <span class="low">Sold out</span>
@@ -277,7 +277,7 @@
                 {{ product.featured_image | image_url: width: 700 | image_tag: loading: 'lazy', class: 'photo', alt: nm }}
               {%- endif -%}
               {%- if product.compare_at_price > product.price -%}
-                <span class="save">Save {{ product.compare_at_price | minus: product.price | money_without_trailing_zeros }}</span>
+                <span class="save">{{ product.compare_at_price | minus: product.price | money_without_trailing_zeros }} OFF</span>
               {%- endif -%}
               {%- if product.available == false -%}
                 <span class="low">Sold out</span>
