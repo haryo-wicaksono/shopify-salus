@@ -35,6 +35,21 @@
   .homepage-hero-carousel .homepage-hero-carousel__slide--split.homepage-hero-carousel__slide--dark .homepage-hero-carousel__button--primary{min-height:0;padding:11px 24px;font-size:15px;}
 }
 </style>
+<style>.hs-kicker{display:block;font-family:'Kaushan Script',cursive;font-weight:400;font-style:normal;font-size:clamp(26px,0.62em,52px);line-height:1.2;margin-bottom:0.12em;transform:rotate(-3deg);transform-origin:left;letter-spacing:0;}</style>
+<script>
+/* Saving the home page in the theme editor strips the span/br tags from the Holiday slide headline
+   ("Holiday SaleThe Warmest Giftof the SeasonSave Up to $5,500"). Rebuild the kicker, line break and
+   "Save" line from the plain text so the slide still looks right. */
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('.homepage-hero-carousel__slide--split.homepage-hero-carousel__slide--dark .homepage-hero-carousel__headline > span').forEach(function(el){
+    if(el.querySelector('.hs-kicker'))return;
+    var t=el.textContent.trim(),m=t.match(/^Holiday Sale\s*(.*?)\s*(Save Up to .*)$/);
+    if(!m)return;
+    var mid=m[1].replace(/^(The Warmest Gift)\s*(of the Season)$/,'$1<br>$2');
+    el.innerHTML='<span class="hs-kicker">Holiday Sale</span>'+mid+'<span class="hs-save">'+m[2]+'</span>';
+  });
+});
+</script>
 {%- endif -%}
 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaushan+Script&display=swap">
