@@ -6,7 +6,8 @@
  * or related systems. Please exercise caution as any changes
  * made to this file may be overwritten.
  * ------------------------------------------------------------
- */{
+ */
+{
   "sections": {
     "homepage_hero_carousel_iKVfwn": {
       "type": "homepage-hero-carousel",
@@ -14,41 +15,42 @@
         "hero_slide_LenG7i": {
           "type": "hero-slide",
           "settings": {
-              "slide_layout": "split",
-              "big_headline": false,
-              "custom_content_bg": "#100F0E",
-              "slide_image_desktop": "shopify://shop_images/holiday-sale-2026-banner-desktop.jpg",
-              "desktop_image_alt": "Salus cube sauna glowing at night in a snowy pine forest",
-              "slide_image_mobile": "shopify://shop_images/holiday-sale-2026-banner-mobile.jpg",
-              "mobile_image_alt": "Salus cube sauna glowing at night in a snowy pine forest",
-              "split_media_type": "image",
-              "show_stars": false,
-              "show_house_icon": false,
-              "reviews_text": "",
-              "headline": "<span class=\"hs-kicker\" style=\"display:block;font-family:'Kaushan Script',cursive;font-weight:400;font-style:normal;color:#F3EEE6;font-size:clamp(26px,0.62em,52px);line-height:1.2;margin-bottom:0.12em;transform:rotate(-3deg);transform-origin:left;letter-spacing:0\">Holiday Sale</span>The Warmest Gift<br>of the Season<span class=\"hs-save\">Save Up to $5,500</span>",
-              "mobile_headline": "",
-              "strike_prefix": "",
-              "strike_text": "",
-              "strike_now": "",
-              "description": "<p>Bring the ultimate recovery ritual home before the new year. Shop special holiday markdowns on select saunas and contrast therapy bundles, plus our brand-new Blowout Collection featuring warehouse clearance units up to $5,500 off.</p>",
-              "mobile_description": "",
-              "button1_text": "Shop the Holiday Sale & Blowout",
-              "mobile_button1_text": "Shop the Holiday Sale",
-              "button1_link": "https://www.salussaunas.com/collections/holiday-sale?utm_source=website&utm_medium=homepage-banner&utm_campaign=holiday-sale-2026",
-              "show_button1_arrow": false,
-              "button2_text": "",
-              "mobile_button2_text": "",
-              "button2_link": "",
-              "feature_item_1": "",
-              "feature_item_2": "",
-              "feature_item_3": "",
-              "feature_item_4": "",
-              "color_scheme": "dark",
-              "strike_style": "brush"
-            }
+            "slide_layout": "split",
+            "big_headline": false,
+            "custom_content_bg": "#100f0e",
+            "slide_image_desktop": "shopify://shop_images/holiday-sale-2026-banner-desktop.jpg",
+            "desktop_image_alt": "Salus cube sauna glowing at night in a snowy pine forest",
+            "slide_image_mobile": "shopify://shop_images/holiday-sale-2026-banner-mobile.jpg",
+            "mobile_image_alt": "Salus cube sauna glowing at night in a snowy pine forest",
+            "split_media_type": "image",
+            "show_stars": false,
+            "show_house_icon": false,
+            "reviews_text": "",
+            "headline": "Holiday SaleThe Warmest Giftof the SeasonSave Up to $5,500",
+            "mobile_headline": "",
+            "strike_prefix": "",
+            "strike_text": "",
+            "strike_now": "",
+            "strike_style": "brush",
+            "description": "<p>Bring the ultimate recovery ritual home before the new year. Shop special holiday markdowns on select saunas and contrast therapy bundles, plus our brand-new Blowout Collection featuring warehouse clearance units up to $5,500 off.</p>",
+            "mobile_description": "",
+            "button1_text": "Shop the Holiday Sale & Blowout",
+            "mobile_button1_text": "Shop the Holiday Sale",
+            "button1_link": "https://www.salussaunas.com/collections/holiday-sale?utm_source=website&utm_medium=homepage-banner&utm_campaign=holiday-sale-2026",
+            "show_button1_arrow": false,
+            "button2_text": "",
+            "mobile_button2_text": "",
+            "button2_link": "",
+            "feature_item_1": "",
+            "feature_item_2": "",
+            "feature_item_3": "",
+            "feature_item_4": "",
+            "color_scheme": "dark"
+          }
         },
         "hero_slide_GT4wWK": {
           "type": "hero-slide",
+          "disabled": true,
           "settings": {
             "slide_layout": "full-background-centered",
             "big_headline": false,
@@ -1127,7 +1129,10 @@
         "contact-detail03": "<p><strong>Customer Support:<br/></strong><a href=\"tel:(425) 333-9003\" title=\"tel:(425) 333-9003\">(425) 333-9003</a><br/><a href=\"mailto:customerservice@salussaunas.com \" title=\"mailto:customerservice@salussaunas.com \">customerservice@salussaunas.com</a></p>",
         "contact-detail04": "<p><strong>For Mail Only:<br/></strong>7345 164th Ave NE Ste 145-395 Redmond, WA 98052</p>",
         "note": "Please give our team 24-48 hours to reach back out to you.",
-        "submit_btn_label": ""
+        "submit_btn_label": "",
+        "newsletter_show": true,
+        "newsletter_label": "Subscribe to our newsletter for news and exclusive offers",
+        "newsletter_list_id": "XAyGEM"
       }
     },
     "slideshow": {
