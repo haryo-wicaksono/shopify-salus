@@ -50,7 +50,7 @@
 #hsc .chips button[aria-pressed=true]{border-color:var(--a);color:var(--a)}
 #hsc .chips button:focus-visible,#hsc .card a:focus-visible,#hsc .btn:focus-visible{outline:2px solid var(--a);outline-offset:3px}
 #hsc .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 22px;padding-bottom:90px}
-#hsc .card{min-width:0}
+#hsc .card{min-width:0;width:100%;max-width:none;margin:0;justify-self:stretch} /* the theme's global .card{margin:0 auto} made Safari shrink each card to its content */
 #hsc .card a{display:block;color:inherit;text-decoration:none}
 #hsc .ph{position:relative;aspect-ratio:1/1;border-radius:6px;overflow:hidden;background:radial-gradient(circle at 50% 62%,rgba(212,169,106,.16),var(--b) 68%),var(--b);border:1px solid rgba(212,169,106,.14);display:flex;align-items:center;justify-content:center;transition:border-color .2s}
 #hsc .card a:hover .ph{border-color:rgba(212,169,106,.45)}
