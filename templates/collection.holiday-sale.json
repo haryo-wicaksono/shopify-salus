@@ -11,7 +11,9 @@
   "sections": {
     "main": {
       "type": "holiday-collection",
-      "settings": {}
+      "settings": {
+        "kicker": "Holiday Blowout"
+      }
     }
   },
   "order": [
