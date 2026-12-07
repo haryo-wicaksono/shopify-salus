@@ -1,5 +1,5 @@
 {%- comment -%}
-  Holiday Sale 2026 bar (Dec 7-31), shown under the header on every page; links to /collections/holiday-sale.
+  Holiday Blowout 2026 bar (Dec 7-31; was "Holiday Sale" until Dec 7 midday), shown under the header on every page; links to /collections/holiday-sale.
   Reuses the Black Friday countdown section file (same section id in header-group.json). Hides itself after
   Dec 31, 11:59 PM New York time. Copy = the team's announcement bar line; shorter on phones.
 {%- endcomment -%}
@@ -43,10 +43,10 @@
 document.addEventListener('DOMContentLoaded',function(){
   document.querySelectorAll('.homepage-hero-carousel__slide--split.homepage-hero-carousel__slide--dark .homepage-hero-carousel__headline > span').forEach(function(el){
     if(el.querySelector('.hs-kicker'))return;
-    var t=el.textContent.trim(),m=t.match(/^Holiday Sale\s*(.*?)\s*(Save Up to .*)$/);
+    var t=el.textContent.trim(),m=t.match(/^(Holiday (?:Sale|Blowout))\s*(.*?)\s*(Save Up to .*)$/);
     if(!m)return;
-    var mid=m[1].replace(/^(The Warmest Gift)\s*(of the Season)$/,'$1<br>$2');
-    el.innerHTML='<span class="hs-kicker">Holiday Sale</span>'+mid+'<span class="hs-save">'+m[2]+'</span>';
+    var mid=m[2].replace(/^(The Warmest Gift)\s*(of the Season)$/,'$1<br>$2');
+    el.innerHTML='<span class="hs-kicker">'+m[1]+'</span>'+mid+'<span class="hs-save">'+m[3]+'</span>';
   });
 });
 </script>
@@ -63,6 +63,10 @@ document.addEventListener('DOMContentLoaded',function(){
 .hsb-s{display:none;}
 .hsb-go{flex:none;font-size:13px;font-weight:600;background:#F3EEE6;color:#100F0E;padding:6px 15px;border-radius:999px;}
 @media (max-width:989px){.hsb-l{display:none;} .hsb-s{display:inline;}}
+/* Holiday Blowout item in the header nav (header-group block desktop_nav_item_YXEWwx) */
+.desktop-gemini-menu__link[href*="/collections/holiday-sale"],.m-link[href*="/collections/holiday-sale"] span{color:#C8322B !important;font-weight:600;}
+/* With the extra item the nav reaches the logo between 1026 and 1199px: tighter side padding and 11px links there */
+@media (min-width:1026px) and (max-width:1199px){store-header .header__grid{padding-left:32px !important;padding-right:32px !important;} .desktop-gemini-menu__link{font-size:11px !important;}}
 @media (max-width:767px){
   .hsb-in{gap:10px;padding:9px 12px;}
   .hsb-k{font-size:18px;} .hsb-t{font-size:13px;}
@@ -71,20 +75,20 @@ document.addEventListener('DOMContentLoaded',function(){
 </style>
 <a class="hsb-bar" href="/collections/holiday-sale?utm_source=website&utm_medium=announcement-bar&utm_campaign=holiday-sale-2026" data-hsb>
  <span class="hsb-in">
-  <span class="hsb-k" aria-hidden="true">Holiday Sale</span>
-  <span class="hsb-t"><span class="hsb-l"><strong>THE WARMEST GIFT OF THE SEASON:</strong> Holiday Sale on Select Saunas &amp; Contrast Therapy Bundles + New Blowout Collection Up to $5,500 Off</span><span class="hsb-s">Saunas &amp; bundles + Blowout Collection: up to $5,500 off</span></span>
+  <span class="hsb-k" aria-hidden="true">Holiday Blowout</span>
+  <span class="hsb-t"><span class="hsb-l"><strong>THE WARMEST GIFT OF THE SEASON:</strong> Select Saunas, Contrast Therapy Bundles &amp; In-Stock Units Up to $5,500 Off</span><span class="hsb-s">Saunas &amp; bundles up to $5,500 off</span></span>
   <span class="hsb-go">Shop now</span>
  </span>
 </a>
-<script>(function(){var el=document.querySelector('[data-hsb]');if(el&&Date.now()>Date.parse('2027-01-01T04:59:59Z'))el.hidden=true;})();</script>
+<script>(function(){if(Date.now()<=Date.parse('2027-01-01T04:59:59Z'))return;var el=document.querySelector('[data-hsb]');if(el)el.hidden=true;document.querySelectorAll('.desktop-gemini-menu__link[href*="/collections/holiday-sale"],.m-link[href*="/collections/holiday-sale"]').forEach(function(a){(a.closest('.desktop-gemini-menu__item')||a).style.display='none';});})();</script>
 {%- endunless -%}
 
 {% schema %}
 {
-  "name": "Holiday Sale bar",
+  "name": "Holiday Blowout bar",
   "settings": [
-    { "type": "checkbox", "id": "enabled", "label": "Show the Holiday Sale bar", "default": true },
-    { "type": "text", "id": "label", "label": "Text (not used)", "default": "Holiday Sale" }
+    { "type": "checkbox", "id": "enabled", "label": "Show the Holiday Blowout bar", "default": true },
+    { "type": "text", "id": "label", "label": "Text (not used)", "default": "Holiday Blowout" }
   ],
   "enabled_on": { "groups": ["header"] }
 }
