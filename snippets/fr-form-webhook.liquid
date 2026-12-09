@@ -1,0 +1,91 @@
+{%- comment -%}
+  First Responders form -> n8n "Salus CRM [Sales] First Responder Inquiry" (email to sales@ + Lead in Lead Manager).
+  Render it right after {%- endform -%} of the form with id "fr-pricing-form":
+    {% render 'fr-form-webhook', page: 'version A' %}
+  Optional: webhook_url (blank string = keep the Shopify contact form only).
+  It adds a status box and a honeypot field, posts JSON to the webhook and shows success / error on the page.
+  No JS, a network error, a timeout or any non-2xx except 400: the Shopify contact form is submitted as before.
+  Safe to render twice: the second copy does nothing.
+{%- endcomment -%}
+<script>
+  (function () {
+    var form = document.getElementById('fr-pricing-form');
+    if (!form || form.getAttribute('data-fr-webhook') || !window.fetch || !window.JSON) return;
+    var url = {{ webhook_url | default: 'https://salussaunas.app.n8n.cloud/webhook/sales/first-responders/inquiry' | json }};
+    if (!url) return;
+    form.setAttribute('data-fr-webhook', url);
+    var page = {{ page | default: '' | json }} || (/[?&]view=([^&]+)/.exec(location.search) || [])[1] || 'default';
+
+    var nameInput = form.elements['contact[Name]'];
+    var label = nameInput && nameInput.closest ? nameInput.closest('label') : null;
+    var fields = label ? label.parentElement : null;
+    var msg = document.createElement('div');
+    msg.className = 'form-msg fr-js-msg';
+    msg.tabIndex = -1;
+    msg.hidden = true;
+    msg.style.marginBottom = '16px';
+    if (fields && fields.parentNode) fields.parentNode.insertBefore(msg, fields); else form.insertBefore(msg, form.firstChild);
+    var hp = document.createElement('div');
+    hp.setAttribute('aria-hidden', 'true');
+    hp.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap';
+    hp.innerHTML = '<label>Leave this field empty<input type="text" name="contact[website]" tabindex="-1" autocomplete="off"></label>';
+    (fields || form).appendChild(hp);
+
+    var btn = form.querySelector('button[type="submit"]');
+    var btnHtml = btn ? btn.innerHTML : '';
+    var busy = false;
+    function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+    function val(n) { var el = form.elements[n]; return el && el.value ? String(el.value).trim() : ''; }
+    function show(ok, html) {
+      msg.innerHTML = html;
+      msg.style.background = ok ? '#fff' : '#FDECEA';
+      msg.style.color = ok ? 'var(--green, #1F4A44)' : '#8A1C12';
+      msg.setAttribute('role', ok ? 'status' : 'alert');
+      msg.hidden = false;
+      try { msg.focus({ preventScroll: true }); } catch (e) {}
+      msg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    function reset() { busy = false; if (btn) { btn.disabled = false; btn.innerHTML = btnHtml; } }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (busy) return;
+      busy = true;
+      if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
+      msg.hidden = true;
+      var delivered = false;
+      var payload = {
+        name: val('contact[Name]'), email: val('contact[email]'), phone: val('contact[Phone]'),
+        buyingFor: val('contact[Buying for]'), department: val('contact[Department or agency]'), state: val('contact[State]'),
+        message: val('contact[Message]'), website: val('contact[website]'),
+        page: page, pageUrl: location.origin + location.pathname
+      };
+      var ctrl = window.AbortController ? new AbortController() : null;
+      var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 15000);
+      fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), signal: ctrl ? ctrl.signal : undefined })
+        .then(function (r) {
+          clearTimeout(timer);
+          if (r.ok) {
+            delivered = true;
+            if (fields) fields.style.setProperty('display', 'none', 'important');
+            show(true, '<strong>Thank you!</strong> Your request was sent. A Salus specialist will reach out within 24–48 hours.');
+            return;
+          }
+          if (r.status === 400) {
+            return r.json().then(function (j) {
+              delivered = true;
+              reset();
+              show(false, esc(j && j.errors && j.errors.length ? j.errors.join(' ') : 'Please check the form and try again.'));
+            });
+          }
+          throw new Error('HTTP ' + r.status);
+        })
+        .catch(function () {
+          clearTimeout(timer);
+          if (delivered) return;
+          // n8n unreachable: send it the old way (Shopify contact form email)
+          HTMLFormElement.prototype.submit.call(form);
+        });
+    });
+  })();
+</script>
