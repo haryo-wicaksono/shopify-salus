@@ -1722,11 +1722,10 @@
         },
         "desktop_nav_item_YXEWwx": {
           "type": "desktop_nav_item",
-          "disabled": true,
           "settings": {
-            "nav_key": "halloween-flash-sale",
-            "label": "Flash Sale",
-            "url": "shopify://collections/halloween-flash-sale",
+            "nav_key": "holiday-blowout",
+            "label": "Holiday Blowout",
+            "url": "shopify://collections/holiday-sale",
             "explore_label": "",
             "explore_url": ""
           }
@@ -2050,6 +2049,7 @@
         }
       },
       "block_order": [
+        "desktop_nav_item_YXEWwx",
         "desktop_nav_item_4RYJYe",
         "desktop_nav_group_RCdR99",
         "desktop_nav_panel_UiUarA",
@@ -2086,7 +2086,6 @@
         "desktop_nav_panel_Qg9eKx",
         "desktop_nav_group_gV9tEc",
         "desktop_nav_panel_6aD6KV",
-        "desktop_nav_item_YXEWwx",
         "columns_wNqK9K",
         "columns_3fnJRk",
         "columns_BjLAQB",
@@ -2640,7 +2639,7 @@
       "type": "bf-countdown-bar",
       "settings": {
         "enabled": true,
-        "label": "Holiday Sale"
+        "label": "Holiday Blowout"
       }
     },
     "card_badges": {
