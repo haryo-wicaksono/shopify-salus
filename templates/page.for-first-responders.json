@@ -9,75 +9,94 @@
  */
 {
   "sections": {
-    "main": {
-      "type": "main-page",
-      "settings": {
-        "show_page_title": true,
-        "content": "<p>Many people aren't aware that cancer due to toxicity is a growing concern for first responders. According to the International Association of Firefighters, 60 percent of career firefighters die from cancer.</p>",
-        "color_scheme": "1"
-      }
-    },
-    "content_with_form_Q3amKV": {
-      "type": "content-with-form",
+    "landing": {
+      "type": "first-responders-landing",
       "blocks": {
-        "first_name_t789fG": {
-          "type": "first-name",
+        "t_long": {
+          "type": "testimonial",
           "settings": {
-            "required": true,
-            "half_width": false
+            "quote": "Salus Saunas has been a huge blessing since the minute we started talking to them. You can tell they truly mean what they say when they talk about having a passion for first responders and it has shown throughout every part of our relationship together. I look forward to growing with Salus Saunas and supporting each other through this mission we have of combating cancer in the Fire service.",
+            "name": "Patrick Long",
+            "role": "CEO & Founder, The Decon Project",
+            "featured": true
           }
         },
-        "last_name_fQMcVC": {
-          "type": "last-name",
+        "t_bruce": {
+          "type": "testimonial",
           "settings": {
-            "required": true,
-            "half_width": false
+            "quote": "I was a first responder, firefighter and paramedic for 37 years. I purchased our sauna at the request of my wife. Best thing I ever did. The feeling you have when you get out is sheer reinvigoration. I feel so relaxed and sleep like a baby. I love the mood lighting and Bluetooth. The best purchase I ever made for my mental health and well-being.",
+            "name": "Bruce",
+            "role": "Firefighter & paramedic, 37 years",
+            "featured": false
           }
         },
-        "email_FwMYEc": {
-          "type": "email",
+        "t_rick": {
+          "type": "testimonial",
           "settings": {
-            "required": true,
-            "half_width": false
+            "quote": "We set up the sauna without issues. The firefighters have used it and find it beneficial for health and after fire incidents.",
+            "name": "Rick",
+            "role": "Greater Springfield Volunteer Fire Department",
+            "featured": false
           }
         },
-        "phone_xFp8yF": {
-          "type": "phone",
+        "t_kate": {
+          "type": "testimonial",
           "settings": {
-            "required": true,
-            "half_width": false
-          }
-        },
-        "body_t4TYMD": {
-          "type": "body",
-          "settings": {
-            "required": false,
-            "half_width": false
+            "quote": "We love our Governor sauna! We use it at least three times a week and couldn’t be happier with our choice. My husband is a firefighter, so he is especially excited to use the sauna for recovery and relaxation after fighting a fire. It’s been a great addition to our backyard and we would definitely recommend Salus Saunas!",
+            "name": "Kate",
+            "role": "Firefighter family · Governor sauna",
+            "featured": false
           }
         }
       },
       "block_order": [
-        "first_name_t789fG",
-        "last_name_fQMcVC",
-        "email_FwMYEc",
-        "phone_xFp8yF",
-        "body_t4TYMD"
+        "t_long",
+        "t_bruce",
+        "t_rick",
+        "t_kate"
       ],
       "settings": {
-        "contact-title": "Contact Sales",
-        "icon": "shopify://shop_images/contact-title.svg",
-        "title": "Have questions or concerns? Consult our sauna experts",
-        "contact-detail01": "<p><strong>Sales Support:<br/></strong><a href=\"tel:(888) 287-0111\" title=\"tel:(888) 287-0111\">(888) 287-0111</a><br/><a href=\"mailto:sales@salussaunas.com\" title=\"mailto:sales@salussaunas.com\">sales@salussaunas.com</a></p>",
-        "contact-detail02": "<p><strong>Technical Support:<br/></strong><a href=\"tel:(425) 689-9000\" title=\"tel:(425) 689-9000\">(425) 689-9000</a><br/><a href=\"mailto:techsupport@salussaunas.com\" target=\"_blank\" title=\"mailto:techsupport@salussaunas.com\">techsupport@salussaunas.com</a></p>",
-        "contact-detail03": "<p><strong>Customer Support:<br/></strong><a href=\"tel:(425) 333-9003\" title=\"tel:(425) 333-9003\">(425) 333-9003</a><br/><a href=\"mailto:customerservice@salussaunas.com\" title=\"mailto:customerservice@salussaunas.com\">customerservice@salussaunas.com</a></p>",
-        "contact-detail04": "<p><strong>For Mail Only:<br/></strong>7345 164th Ave NE Ste 145-395 Redmond, WA 98052</p>",
-        "note": "Please give our team 24-48 hours to reach back out to you.",
-        "submit_btn_label": ""
+        "hero_video_url": "https://cdn.shopify.com/videos/c/vp/e3a8ea6ff51c410f95470b2d314db327/e3a8ea6ff51c410f95470b2d314db327.SD-480p-0.9Mbps-100006523.mp4",
+        "hero_poster": "shopify://shop_images/fr-poster-fire.webp",
+        "img_matters": "shopify://shop_images/fr-lbfd-9576.webp",
+        "img_why": "shopify://shop_images/fr-station-crew-kneel.webp",
+        "why_body": "As the owner of Salus Saunas, I've always had a strong conviction to help first responders. They put their lives and well-being on the line every day. They are often exposed to fires and toxic chemicals, and they need detox vehicles to get them out after exposure. Since the beginning, I've been on a mission to help firefighters and fire stations get saunas at discounted prices.",
+        "main_video_url": "https://cdn.shopify.com/videos/c/vp/a06ad7aa767549529c6f50e674ad9f27/a06ad7aa767549529c6f50e674ad9f27.SD-480p-0.9Mbps-100006524.mp4",
+        "main_video_poster": "shopify://shop_images/fr-poster-full.webp",
+        "img_proof_1": "shopify://shop_images/fr-lbfd-9569.webp",
+        "img_proof_2": "shopify://shop_images/fr-station-crew-3.webp",
+        "img_proof_3": "shopify://shop_images/fr-station-install.webp",
+        "trad_url": "/collections/traditional-sauna-v2/outdoor-sauna-v2",
+        "plunge_url": "/collections/cold-plunges",
+        "why_title": "Why Salus stands with first responders",
+        "why_pull": "They need saunas, and I want to help as many as possible.",
+        "why_name": "Mark Hammette",
+        "why_role": "Owner, Salus Saunas",
+        "car_products": [
+          "laurel-king-2-person-infrared-sauna",
+          "element-2-person-full-spectrum-infrared-sauna",
+          "ally-2-person-traditional-indoor-sauna",
+          "relieve-traditional-indoor-sauna",
+          "fierce-3-person-traditional-indoor-sauna",
+          "monarch-ii",
+          "monarch-king-ii-traditional-outdoor-sauna-4-person",
+          "nordic-ii-3-person-barrel-sauna",
+          "governor-mini-traditional-outdoor-sauna"
+        ],
+        "car_first_badge": "Firefighter favorite",
+        "blog_1": "blog/health-benefits-infrared-saunas",
+        "blog_2": "blog/sauna-for-pain-relief",
+        "blog_3": "blog/sauna-and-longevity-finnish-studies",
+        "blog_note_1": "How infrared heat supports recovery, circulation and deep relaxation.",
+        "blog_note_2": "What research says about heat therapy for sore muscles and stiff joints.",
+        "blog_note_3": "What decades of Finnish data reveal about regular sauna use and heart health.",
+        "reel_url": "https://cdn.shopify.com/videos/c/vp/e46352ca18b8440f84d147cfc6d0123a/e46352ca18b8440f84d147cfc6d0123a.HD-1080p-2.5Mbps-101082274.mp4",
+        "reel_poster": "shopify://shop_images/fr-patrick-testimonial-poster.webp",
+        "reel_caption": "Patrick Long · CEO & Founder, The Decon Project"
       }
     }
   },
   "order": [
-    "main",
-    "content_with_form_Q3amKV"
+    "landing"
   ]
 }
