@@ -599,6 +599,10 @@ Thank you!
     .gpo-price-addon {
       display: none !important;
     }
+    .gpo-app .addOn,
+    .gpo-app .gpo-total {
+      display: none !important;
+    }
     .product-info__block.product-info__block--sm.product-info__pay {
       display: none !important;
     }
@@ -779,11 +783,10 @@ Thank you!
                     {% render 'icon-star' %}
                   </span>
                 {% endif %}
-                {% if block.settings.reviews_text != blank %}
-                  <a href="#product-page-reviews">
-                    <p class="product-page-section-header__reviews-text">{{ block.settings.reviews_text }}</p>
-                  </a>
-                {% endif %}
+                {%- comment -%} Nov 24 (Brandon, approved by Freddy): same text and link on every product page; the Reviews Text setting is no longer used {%- endcomment -%}
+                <a href="/pages/reviews">
+                  <p class="product-page-section-header__reviews-text">Read our reviews →</p>
+                </a>
               </div>
 
             {%- when 'title' -%}
@@ -852,14 +855,17 @@ Thank you!
               </div>
 
             {% when 'delivery' %}
-              {% if block.settings.delivery != blank %}
+              {%- comment -%} Free Shipping always shows; the delivery time only when the product has one (Nov 24, Freddy) {%- endcomment -%}
+              {% if true %}
                 <div
                   class="product-info__block product-info__block--sm product-info__delivery flex"
                 >
+                  {% if block.settings.delivery != blank %}
                   <p>
                     {{ block.settings.delivery | append: ' Delivery' }}
                   </p>
-                  {% assign free_shipping_text = product.metafields.custom.product_tag_free_shipping %}
+                  {% endif %}
+                  {% assign free_shipping_text = product.metafields.custom.product_tag_free_shipping | default: 'Free Shipping' %}
                   <p>{{ free_shipping_text }}</p>
                   {% if block.settings.stock_left != blank %}
                     <div
