@@ -15,29 +15,29 @@
         "hero_slide_LenG7i": {
           "type": "hero-slide",
           "settings": {
-            "slide_layout": "full-background-centered",
+            "slide_layout": "split",
             "big_headline": false,
-            "custom_content_bg": "",
-            "slide_image_desktop": "shopify://shop_images/pbf-ember-hero-desktop-2560x1440.jpg",
-            "desktop_image_alt": "Salus cube sauna",
-            "slide_image_mobile": "shopify://shop_images/pbf-ember-hero-mobile-1080x1080.jpg",
-            "mobile_image_alt": "Salus cube sauna",
+            "custom_content_bg": "#100f0e",
+            "slide_image_desktop": "shopify://shop_images/holiday-sale-2026-banner-desktop.jpg",
+            "desktop_image_alt": "Salus cube sauna glowing at night in a snowy pine forest",
+            "slide_image_mobile": "shopify://shop_images/holiday-sale-2026-banner-mobile.jpg",
+            "mobile_image_alt": "Salus cube sauna glowing at night in a snowy pine forest",
             "split_media_type": "image",
             "show_stars": false,
             "show_house_icon": false,
-            "reviews_text": "★ 4.9 on Google · ★ 4.8 on Trustpilot · 14+ years",
-            "headline": "Black Friday pricing starts",
+            "reviews_text": "",
+            "headline": "Holiday SaleThe Warmest Giftof the SeasonSave Up to $5,500",
             "mobile_headline": "",
             "strike_prefix": "",
-            "strike_text": "November 23",
-            "strike_now": "now",
-            "strike_style": "pencil",
-            "description": "<p>Our best pricing of the year, before the public sale. Popular models sell out fast.</p>",
+            "strike_text": "",
+            "strike_now": "",
+            "strike_style": "brush",
+            "description": "<p>Bring the ultimate recovery ritual home before the new year. Shop special holiday markdowns on select saunas and contrast therapy bundles, plus our brand-new Blowout Collection featuring warehouse clearance units up to $5,500 off.</p>",
             "mobile_description": "",
-            "button1_text": "Get Early Access",
-            "mobile_button1_text": "",
-            "button1_link": "https://www.salussaunas.com/?utm_source=website&utm_medium=homepage-banner&utm_campaign=pre-black-friday-2026#bf-early-access",
-            "show_button1_arrow": true,
+            "button1_text": "Shop the Holiday Sale & Blowout",
+            "mobile_button1_text": "Shop the Holiday Sale",
+            "button1_link": "https://www.salussaunas.com/collections/holiday-sale?utm_source=website&utm_medium=homepage-banner&utm_campaign=holiday-sale-2026",
+            "show_button1_arrow": false,
             "button2_text": "",
             "mobile_button2_text": "",
             "button2_link": "",
@@ -50,6 +50,7 @@
         },
         "hero_slide_GT4wWK": {
           "type": "hero-slide",
+          "disabled": true,
           "settings": {
             "slide_layout": "full-background-centered",
             "big_headline": false,
@@ -465,18 +466,6 @@
             "name": "Claire P. Thomas",
             "description": "Fitness Creator"
           }
-        },
-        "video_testimonial_card_RyanRL": {
-          "type": "video-testimonial-card",
-          "settings": {
-            "custom_thumbnail_image": "shopify://shop_images/Ryan_Rolison_-_Poster.jpg",
-            "video_file": "shopify://files/videos/Ryan Rolison Testimonial.mp4",
-            "card_variant": "media",
-            "media_height": "tall",
-            "quote": "",
-            "name": "Ryan Rolison",
-            "description": "Chicago Cubs Pitcher"
-          }
         }
       },
       "block_order": [
@@ -487,7 +476,6 @@
         "video_testimonial_card_jJmDQq",
         "video_testimonial_card_CrmEcz",
         "video_testimonial_card_LwzfAM",
-        "video_testimonial_card_RyanRL",
         "video_testimonial_card_KdNDfF",
         "video_testimonial_card_A34QPb",
         "video_testimonial_card_KwJyJ8"
@@ -1141,7 +1129,10 @@
         "contact-detail03": "<p><strong>Customer Support:<br/></strong><a href=\"tel:(425) 333-9003\" title=\"tel:(425) 333-9003\">(425) 333-9003</a><br/><a href=\"mailto:customerservice@salussaunas.com \" title=\"mailto:customerservice@salussaunas.com \">customerservice@salussaunas.com</a></p>",
         "contact-detail04": "<p><strong>For Mail Only:<br/></strong>7345 164th Ave NE Ste 145-395 Redmond, WA 98052</p>",
         "note": "Please give our team 24-48 hours to reach back out to you.",
-        "submit_btn_label": ""
+        "submit_btn_label": "",
+        "newsletter_show": true,
+        "newsletter_label": "Subscribe to our newsletter for news and exclusive offers",
+        "newsletter_list_id": "XAyGEM"
       }
     },
     "slideshow": {
