@@ -733,6 +733,35 @@
             "pd_title": "",
             "products": []
           }
+        },
+        "column_RyanRL": {
+          "type": "column",
+          "settings": {
+            "enable_media": true,
+            "image": "shopify://shop_images/Ryan_Rolison_-_Icons_Page.jpg",
+            "media_scale": 100,
+            "heading": "Ryan Rolison",
+            "subtext": "Athlete",
+            "text": "<p>Chicago Cubs Pitcher</p>",
+            "button_label": "",
+            "button_link": "",
+            "enable_popup": true,
+            "video_shopify": "shopify://files/videos/Ryan Rolison Testimonial.mp4",
+            "poster_image": "shopify://shop_images/Ryan_Rolison_-_Poster.jpg",
+            "no_reviews": 2,
+            "review_title1": "Ryan’s Testimonial",
+            "review_detail1": "<p>“I found that the sauna was my favorite recovery part, both mentally and physically. It is now part of my everyday routine in season and now home in the offseason.”</p>",
+            "review_title2": "Ryan’s Testimonial",
+            "review_detail2": "<p>“Thanks to Salus Saunas for hooking me up with a brand new Heavenly Traditional 2-Person sauna. It is great for a reset and recovery each day.”</p>",
+            "review_title3": "",
+            "review_detail3": "",
+            "review_title4": "",
+            "review_detail4": "",
+            "pd_title": "Ryan's Sauna",
+            "products": [
+              "heavenly-2-person-traditional-indoor-sauna"
+            ]
+          }
         }
       },
       "block_order": [
@@ -740,6 +769,7 @@
         "column_RezAXx",
         "column_4mtpGX",
         "column_qwzEwm",
+        "column_RyanRL",
         "column_AgbpHC",
         "column_n9RDpj",
         "column_pwdfjC",

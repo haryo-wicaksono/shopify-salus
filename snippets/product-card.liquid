@@ -571,9 +571,6 @@
             {% endif %}
           </div>
 
-          {%- if product.metafields.custom.enable_request_quote == true -%}
-          <div class="product-carousel-price"><span class="product-carousel-price__current product-carousel-price__quote">Request a quote</span></div>
-          {%- else -%}
           <div class="product-carousel-price">
             <span class="product-carousel-price__current">{{ product.price | money_without_trailing_zeros }}</span>
             {%- if product.compare_at_price > product.price -%}
@@ -584,7 +581,6 @@
               </span>
             {%- endif -%}
           </div>
-          {%- endif -%}
 
           {%- comment -%}
             Financing / Affirm – reuse product page pay block class
@@ -609,7 +605,7 @@
         </div>
       </div>
 
-      {%- if settings.enable_quick_add and disable_quickbuy != true and enable_quick_add != true and product.metafields.custom.enable_request_quote != true -%}
+      {%- if settings.enable_quick_add and disable_quickbuy != true and enable_quick_add != true -%}
         <div
           class="
             card__quick-add

@@ -18,8 +18,6 @@
   endif
 -%}
 
-{%- comment -%} Quote-only products (custom.enable_request_quote) get no Product JSON-LD: without offers it is invalid, and offers would expose the price. {%- endcomment -%}
-{%- unless product.metafields.custom.enable_request_quote == true -%}
 <script type="application/ld+json">
   {
     "@context": "http://schema.org",
@@ -127,5 +125,3 @@
     ]
   }
 </script>
-
-{%- endunless -%}
