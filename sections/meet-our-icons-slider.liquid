@@ -53,7 +53,7 @@
         {% liquid
           assign shared_media_wrapper_padding_value = 100.0
 
-          for block in section.blocks limit: 10
+          for block in section.blocks limit: 12
             if block.type == 'video-testimonial-card' and block.settings.video_file != blank and block.settings.video_file.aspect_ratio
               assign block_media_wrapper_padding_value = 1 | divided_by: block.settings.video_file.aspect_ratio | times: 100
 
@@ -68,7 +68,7 @@
 
         <div class="meet-our-icons-slider__viewport">
           <div class="meet-our-icons-slider__track">
-            {% for block in section.blocks limit: 10 %}
+            {% for block in section.blocks limit: 12 %}
               {% assign card_image = null %}
               {% assign is_video_card = false %}
               {% assign card_alt_text = block.settings.name %}
