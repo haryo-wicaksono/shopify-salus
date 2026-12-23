@@ -433,6 +433,18 @@
             "description": "US Olympian, Weightlifting Champion"
           }
         },
+        "video_testimonial_card_RyanRL": {
+          "type": "video-testimonial-card",
+          "settings": {
+            "custom_thumbnail_image": "shopify://shop_images/Ryan_Rolison_-_Poster.jpg",
+            "video_file": "shopify://files/videos/Ryan Rolison Testimonial.mp4",
+            "card_variant": "media",
+            "media_height": "tall",
+            "quote": "",
+            "name": "Ryan Rolison",
+            "description": "Chicago Cubs Pitcher"
+          }
+        },
         "video_testimonial_card_KdNDfF": {
           "type": "video-testimonial-card",
           "settings": {
@@ -476,6 +488,7 @@
         "video_testimonial_card_jJmDQq",
         "video_testimonial_card_CrmEcz",
         "video_testimonial_card_LwzfAM",
+        "video_testimonial_card_RyanRL",
         "video_testimonial_card_KdNDfF",
         "video_testimonial_card_A34QPb",
         "video_testimonial_card_KwJyJ8"
